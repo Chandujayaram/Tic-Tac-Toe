@@ -1,0 +1,42 @@
+.scoreboard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 220px;
+}
+
+.scoreboard h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.scores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.score-item .value {
+  font-weight: 700;
+}
+
+.reset-scoreboard-btn {
+  width: 100%;
+  padding: 8px;
+  background-color: #edf2f7;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reset-scoreboard-btn:hover {
+  background-color: #e2e8f0;
+}

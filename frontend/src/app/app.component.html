@@ -1,0 +1,45 @@
+<div class="app-container">
+  <h1>Tic Tac Toe</h1>
+
+  <app-mode-selector
+    [selectedMode]="selectedMode"
+    (modeSelected)="onModeSelected($event)"
+  ></app-mode-selector>
+
+  <div class="game-layout" *ngIf="game">
+    <div class="side-panel">
+      <app-scoreboard
+        [scoreboard]="scoreboard"
+        (resetScoreboard)="onResetScoreboard()"
+      ></app-scoreboard>
+    </div>
+
+    <div class="center-panel">
+      <p class="current-player" *ngIf="!isGameOver">
+        Current Player: <strong>{{ game.currentPlayer }}</strong>
+      </p>
+
+      <p class="status-message" *ngIf="statusMessage" [class.won]="game.status === 'Won'" [class.draw]="game.status === 'Draw'">
+        {{ statusMessage }}
+      </p>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <app-board
+        [board]="game.board"
+        [winningCells]="game.winningCells"
+        [disabled]="isGameOver"
+        (cellClicked)="onCellClicked($event)"
+      ></app-board>
+
+      <div class="controls">
+        <button type="button" (click)="onResetGame()">Reset Game</button>
+        <button type="button" (click)="onUndo()" [disabled]="game.moveHistory.length === 0">Undo</button>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <app-move-history [moveHistory]="game.moveHistory"></app-move-history>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="move-history">
+  <h3>Move History</h3>
+  <p class="empty" *ngIf="moveHistory.length === 0">No moves yet.</p>
+  <ol *ngIf="moveHistory.length > 0">
+    <li *ngFor="let move of moveHistory; trackBy: trackByMoveNumber">
+      #{{ move.moveNumber }} - Player {{ move.player }} - Row {{ move.row }}, Col {{ move.col }}
+    </li>
+  </ol>
+</div>

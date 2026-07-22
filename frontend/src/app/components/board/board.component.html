@@ -1,0 +1,12 @@
+<div class="board" [class.disabled]="disabled">
+  <button
+    *ngFor="let cell of board; let i = index; trackBy: trackByIndex"
+    class="cell"
+    type="button"
+    [class.winning]="isWinningCell(i)"
+    [class.filled]="cell !== null"
+    [disabled]="disabled || cell !== null"
+    [attr.aria-label]="'Cell ' + i"
+    (click)="onCellClick(i)"
+  >{{ cell }}</button>
+</div>

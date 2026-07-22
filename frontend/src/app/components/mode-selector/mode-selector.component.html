@@ -1,0 +1,14 @@
+<div class="mode-selector">
+  <button
+    type="button"
+    class="mode-btn"
+    [class.active]="selectedMode === 'TwoPlayer'"
+    (click)="selectMode('TwoPlayer')"
+  >Two Player Mode</button>
+  <button
+    type="button"
+    class="mode-btn"
+    [class.active]="selectedMode === 'Computer'"
+    (click)="selectMode('Computer')"
+  >Play Against Computer</button>
+</div>
